@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1510 800" width="1510" height="800" role="img" aria-label="ToolShortlist Stage 1 as eight steps: get and pin the data, fix the metrics, audit training-set overlap, define the MCP label protocol, run the baselines through one harness, reproduce the published numbers, score the authors' trained checkpoint, render the tables and check the exit." font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+  <rect width="1510" height="800" fill="#ffffff"/>
+
+  <text x="40" y="44" font-size="20" font-weight="700">ToolShortlist, Stage 1: what was done, step by step</text>
+  <text x="40" y="66" font-size="12.5" fill="#636c76">From raw benchmark files to a baseline table the claim can be measured against. Each box: what was done, then what came out of it as the scripts measured it.</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="112" width="330" height="286" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <circle cx="62" cy="134" r="12" fill="#0e6e74"/>
+  <text x="62" y="138" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="82" y="139" font-size="13" font-weight="700">Get the data and pin it</text>
+  <text x="50" y="164"><tspan x="50" dy="0">ToolRet: 7,961 queries in 35 tasks, 44,453 tools</tspan><tspan x="50" dy="16">ToolRet training set: 208,826 query-tool rows</tspan><tspan x="50" dy="16">LiveMCPBench: 95 tasks, 527 tools, 70 servers</tspan><tspan x="50" dy="16">Pin every dataset to one revision on the Hub</tspan><tspan x="50" dy="16">Check licences: what may be trained on and</tspan><tspan x="50" dy="16">what may be redistributed</tspan></text>
+  <line x1="50" y1="282" x2="360" y2="282" stroke="#d9dee3"/>
+  <text x="50" y="300" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0e6e74">RESULT</text>
+  <text x="50" y="318" font-weight="600"><tspan x="50" dy="0">Every later number traces to a fixed data version.</tspan><tspan x="50" dy="16">Training on ToolRet's set is allowed; the authors'</tspan><tspan x="50" dy="16">checkpoint has no licence, so it is evaluated only</tspan></text>
+
+  <!-- Step 2 -->
+  <rect x="406" y="112" width="330" height="286" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <circle cx="428" cy="134" r="12" fill="#0e6e74"/>
+  <text x="428" y="138" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="448" y="139" font-size="13" font-weight="700">Fix the measuring stick</text>
+  <text x="416" y="164"><tspan x="416" dy="0">Metrics: Recall@1/5/10, nDCG@10, Completeness@10</tspan><tspan x="416" dy="16">over the top 100 tools per query</tspan><tspan x="416" dy="16">Two settings: query alone (primary); query plus</tspan><tspan x="416" dy="16">ToolRet's instruction (secondary: it was written</tspan><tspan x="416" dy="16">with the gold tools in view, so it leaks)</tspan><tspan x="416" dy="16">Bootstrap 95% CI where a set has about 100 queries</tspan></text>
+  <line x1="416" y1="282" x2="726" y2="282" stroke="#d9dee3"/>
+  <text x="416" y="300" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0e6e74">RESULT</text>
+  <text x="416" y="318" font-weight="600"><tspan x="416" dy="0">Metric code tested on hand-computed cases and</tspan><tspan x="416" dy="16">cross-checked against pytrec_eval; 36 tests pass</tspan></text>
+
+  <!-- Step 3 -->
+  <rect x="772" y="112" width="330" height="286" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <circle cx="794" cy="134" r="12" fill="#0e6e74"/>
+  <text x="794" y="138" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="814" y="139" font-size="13" font-weight="700">Audit training-set overlap</text>
+  <text x="782" y="164"><tspan x="782" dy="0">Match every test query and gold tool against the</tspan><tspan x="782" dy="16">training set: verbatim queries, identical</tspan><tspan x="782" dy="16">documents, same name and description</tspan><tspan x="782" dy="16">Rule fixed before any model ran: a task is</tspan><tspan x="782" dy="16">seen-source if 1% or more of it overlaps</tspan></text>
+  <line x1="782" y1="282" x2="1092" y2="282" stroke="#d9dee3"/>
+  <text x="782" y="300" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0e6e74">RESULT</text>
+  <text x="782" y="318" font-weight="600"><tspan x="782" dy="0">7 seen-source tasks (3,551 queries),</tspan><tspan x="782" dy="16">28 unseen-source tasks (4,410 queries)</tspan><tspan x="782" dy="16">744 of 1,100 ToolBench test queries sit verbatim</tspan><tspan x="782" dy="16">in the training set; 1,034 training rows excluded</tspan></text>
+
+  <!-- Step 4 -->
+  <rect x="1138" y="112" width="330" height="286" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <circle cx="1160" cy="134" r="12" fill="#0e6e74"/>
+  <text x="1160" y="138" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="1180" y="139" font-size="13" font-weight="700">Define the MCP label protocol</text>
+  <text x="1148" y="164"><tspan x="1148" dy="0">LiveMCPBench scores agents with an LLM judge</tspan><tspan x="1148" dy="16">and has no retrieval labels</tspan><tspan x="1148" dy="16">Protocol: the annotator's listed tools are the</tspan><tspan x="1148" dy="16">gold set, matched by tool name</tspan><tspan x="1148" dy="16">29 of 256 labels name a tool on several servers;</tspan><tspan x="1148" dy="16">queries that cannot be resolved are dropped</tspan></text>
+  <line x1="1148" y1="282" x2="1458" y2="282" stroke="#d9dee3"/>
+  <text x="1148" y="300" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0e6e74">RESULT</text>
+  <text x="1148" y="318" font-weight="600"><tspan x="1148" dy="0">94 usable queries over 527 tools, written down</tspan><tspan x="1148" dy="16">so anyone can rerun the same labelling</tspan></text>
+
+  <!-- Step 5 -->
+  <rect x="40" y="460" width="330" height="286" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <circle cx="62" cy="482" r="12" fill="#0e6e74"/>
+  <text x="62" y="486" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="82" y="487" font-size="13" font-weight="700">Run the baselines through one harness</text>
+  <text x="50" y="512"><tspan x="50" dy="0">BM25 as in the ToolRet paper (stop words,</tspan><tspan x="50" dy="16">no stemming)</tspan><tspan x="50" dy="16">Dense: all-MiniLM-L6-v2 (22M), bge-small (33M),</tspan><tspan x="50" dy="16">bge-base (109M), each as its model card says</tspan><tspan x="50" dy="16">Hybrid: reciprocal rank fusion of BM25 + dense</tspan><tspan x="50" dy="16">fp16 on the GPU, after checking it changes the</tspan><tspan x="50" dy="16">embeddings only in the 6th decimal (1.5x faster)</tspan></text>
+  <line x1="50" y1="630" x2="360" y2="630" stroke="#d9dee3"/>
+  <text x="50" y="648" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0e6e74">RESULT</text>
+  <text x="50" y="666" font-weight="600"><tspan x="50" dy="0">Unseen-source nDCG@10: BM25 20.72,</tspan><tspan x="50" dy="16">bge-small 19.06, bge-base 21.29, best hybrid 23.85</tspan><tspan x="50" dy="16">Seen-source nDCG@10: 39.30 to 45.03</tspan></text>
+
+  <!-- Step 6 -->
+  <rect x="406" y="460" width="330" height="286" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <circle cx="428" cy="482" r="12" fill="#0e6e74"/>
+  <text x="428" y="486" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+  <text x="448" y="487" font-size="13" font-weight="700">Reproduce the published numbers</text>
+  <text x="416" y="512"><tspan x="416" dy="0">Re-run BM25 and MiniLM under the paper's own</tspan><tspan x="416" dy="16">protocol and aggregation (mean over tasks per</tspan><tspan x="416" dy="16">category, then over the three categories)</tspan><tspan x="416" dy="16">Found the released code adds an empty</tspan><tspan x="416" dy="16">'Instruct:' line even without an instruction;</tspan><tspan x="416" dy="16">chose the plain query and kept both variants</tspan></text>
+  <line x1="416" y1="630" x2="726" y2="630" stroke="#d9dee3"/>
+  <text x="416" y="648" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0e6e74">RESULT</text>
+  <text x="416" y="666" font-weight="600"><tspan x="416" dy="0">BM25 22.24 vs 22.32, MiniLM 16.13 vs 16.30:</tspan><tspan x="416" dy="16">within the 0.5 tolerance. bge-base (+0.69) and</tspan><tspan x="416" dy="16">the authors' checkpoint did not match: reported</tspan><tspan x="416" dy="16">as unresolved, not explained away</tspan></text>
+
+  <!-- Step 7 -->
+  <rect x="772" y="460" width="330" height="286" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <circle cx="794" cy="482" r="12" fill="#0e6e74"/>
+  <text x="794" y="486" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+  <text x="814" y="487" font-size="13" font-weight="700">Score the authors' trained checkpoint</text>
+  <text x="782" y="512"><tspan x="782" dy="0">Evaluate the ToolRet authors' fine-tuned</tspan><tspan x="782" dy="16">bge-base per task, in three query formats</tspan><tspan x="782" dy="16">(plain query, released prefix, with instruction)</tspan><tspan x="782" dy="16">Compare like for like with the same untrained</tspan><tspan x="782" dy="16">bge-base, on seen and unseen sources separately</tspan></text>
+  <line x1="782" y1="630" x2="1092" y2="630" stroke="#d9dee3"/>
+  <text x="782" y="648" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0e6e74">RESULT</text>
+  <text x="782" y="666" font-weight="600"><tspan x="782" dy="0">Query alone: -0.68 nDCG@10 on unseen sources,</tspan><tspan x="782" dy="16">+8.53 on seen sources. The published gain falls</tspan><tspan x="782" dy="16">mostly on tasks the model trained on; this is</tspan><tspan x="782" dy="16">the gap the project targets</tspan></text>
+
+  <!-- Step 8 -->
+  <rect x="1138" y="460" width="330" height="286" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <circle cx="1160" cy="482" r="12" fill="#0e6e74"/>
+  <text x="1160" y="486" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="1180" y="487" font-size="13" font-weight="700">Render the tables, check the exit</text>
+  <text x="1148" y="512"><tspan x="1148" dy="0">Every table is generated from the result files;</tspan><tspan x="1148" dy="16">no number is typed by hand</tspan><tspan x="1148" dy="16">One command reruns everything: tests, audit,</tspan><tspan x="1148" dy="16">13 evaluation runs, report (about 1 h the first</tspan><tspan x="1148" dy="16">time, 2.5 min from the embedding cache)</tspan></text>
+  <line x1="1148" y1="630" x2="1458" y2="630" stroke="#d9dee3"/>
+  <text x="1148" y="648" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#0e6e74">RESULT</text>
+  <text x="1148" y="666" font-weight="600"><tspan x="1148" dy="0">Exit met: harness, baselines, audit, reproduction,</tspan><tspan x="1148" dy="16">tests. Hand-off to Stage 2: train a small model</tspan><tspan x="1148" dy="16">and measure it on the unseen sources</tspan></text>
+
+  <!-- Flow arrows -->
+  <g fill="none" stroke="#4b5563" stroke-width="1.4" marker-end="url(#arrow)">
+    <path d="M370,255 H406"/>
+    <path d="M736,255 H772"/>
+    <path d="M1102,255 H1138"/>
+    <path d="M1303,398 V430 H205 V460"/>
+    <path d="M370,603 H406"/>
+    <path d="M736,603 H772"/>
+    <path d="M1102,603 H1138"/>
+  </g>
+
+  <text x="40" y="782" font-size="11" fill="#636c76">Steps 1 to 4 set up the measurement; steps 5 to 8 run it. Nothing in Stage 1 trains a model: the baselines are off-the-shelf, and the one trained checkpoint is the ToolRet authors' own.</text>
+</svg>
