@@ -8,3 +8,8 @@ cache/
 data/
 # Training checkpoints are large and never committed; the small summary.json, log.jsonl and eval.toml next to them are.
 runs/*/model/
+
+# macOS
+.DS_Store
+# Quotes ToolRet queries and tool text; ToolRet data is never committed
+results/diagnostics/gorilla-rankings.txt
