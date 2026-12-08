@@ -71,6 +71,8 @@ Spending rules:
 - Check OpenAI's terms before committing cached embeddings or completions to the public repo. If redistribution is not allowed, commit only the metrics.
 - Label these rows in every table as paid references, with the model name and the date run.
 
+A second optional paid reference, added 1 Nov 2026 on a suggestion from the owner's professor: **Jev**, TypeSafe AI's hosted decision model (API only, early access, $0.042 per million input tokens, no free tier stated). It is a hosted judge, not a CPU retriever, so it is not a like-for-like baseline; it answers "what does a paid hosted reranker add on top of this retriever". If the owner obtains a key, Jev runs as a reranker over the top 15 tools from BM25 and from this project's model, on LiveMCPBench and the hand-written set only; ToolRet is out of reach at its catalog size. The spending rules above apply unchanged: the key is read from the `TYPESAFE_API_KEY` environment variable, its spend goes into the same running total under the same cap, and its rows are labelled as paid references with the model version and the date run. Community numbers for Jev on LiveMCPBench (56% right-tool-first in `kachar/jev-tool-search`, 54% as a reranker in `toolJev`) use other labels and are not comparable with this project's table.
+
 ## 6. Data and splits
 
 | Dataset | Use | Status |
@@ -152,7 +154,7 @@ Exit: a trained checkpoint evaluated on every test set; an ablation table; the c
 - Slice results by catalog size, query vagueness and tool-description length. Sample at least 100 failures of the best model and sort them into named categories with counts.
 - End-to-end: a local Ollama model picks one tool for each of about 200 test queries under three conditions: all tools in context (only where the catalog fits), BM25 top-k, and this retriever's top-k. Report tool-selection accuracy for each.
 
-- Optional, under the rules in section 5.1: add the hosted embedding baseline to the retrieval table, then the hosted LLM rows to the end-to-end table.
+- Optional, under the rules in section 5.1: add the hosted embedding baseline to the retrieval table, then the hosted LLM rows to the end-to-end table, then the Jev reranker rows on the two MCP sets.
 
 Exit: a failure taxonomy with counts and examples; the end-to-end table. The paid reference rows are not required for exit.
 
