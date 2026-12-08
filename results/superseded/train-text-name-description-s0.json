@@ -1,0 +1,943 @@
+{
+ "name": "train-text-name-description-s0",
+ "date": "2026-11-02",
+ "config": {
+  "name": "train-text-name-description-s0",
+  "description": "Trained in Stage 2: Ablation: the retriever sees the tool's name and description, no parameter schema.",
+  "train": {
+   "config": "text-name-description",
+   "seed": 0,
+   "base": "BAAI/bge-small-en-v1.5",
+   "text_mode": "name_description",
+   "hard_negatives": true
+  },
+  "retriever": {
+   "type": "dense",
+   "model": "/kaggle/working/outputs/runs/train-text-name-description-s0/model",
+   "pooling": "cls",
+   "max_length": 512,
+   "query_template": "Represent this sentence for searching relevant passages: {query}",
+   "query_template_inst": "Represent this sentence for searching relevant passages: {instruction} {query}",
+   "text_mode": "name_description"
+  }
+ },
+ "environment": {
+  "python": "3.13.15",
+  "machine": "x86_64",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.16.1",
+  "bm25s": "0.3.16",
+  "numpy": "2.1.3",
+  "embedding_device": "cuda",
+  "embedding_precision": "fp16"
+ },
+ "dataset_revisions": {
+  "mangopy/ToolRet-Queries": "b8c76ad3349ff17497b6bdb28bb5b8f61a0f6445",
+  "mangopy/ToolRet-Tools": "e06c38c75612b6536bd959e08cdd345894aba6a7",
+  "mangopy/ToolRet-Training-20w": "fdf5a317455b1e60785de7ba587496aa6cc878e4",
+  "ICIP/LiveMCPBench": "ddea2d24196638bc4026c4cb891f679d0357bfd0"
+ },
+ "benchmarks": {
+  "toolret": {
+   "tools": 44453,
+   "queries": 7961,
+   "notes": {},
+   "settings": {
+    "query": {
+     "all": {
+      "queries": 7961,
+      "groups": 35,
+      "query_mean": {
+       "recall@1": 0.22786366273679423,
+       "recall@5": 0.40030027335642204,
+       "recall@10": 0.46867242689061556,
+       "ndcg@10": 0.38252373550547175,
+       "completeness@10": 0.3930410752418038
+      },
+      "group_mean": {
+       "recall@1": 0.1038025001156474,
+       "recall@5": 0.20941284059969925,
+       "recall@10": 0.26223954114829406,
+       "ndcg@10": 0.1971826179412879,
+       "completeness@10": 0.20422215746548564
+      }
+     },
+     "splits": {
+      "web": {
+       "queries": 5230,
+       "groups": 19,
+       "query_mean": {
+        "recall@1": 0.2942734225621415,
+        "recall@5": 0.503479013020122,
+        "recall@10": 0.5783875079668579,
+        "ndcg@10": 0.4822766814810196,
+        "completeness@10": 0.49177820267686423
+       },
+       "group_mean": {
+        "recall@1": 0.12528890635139228,
+        "recall@5": 0.2479678301155208,
+        "recall@10": 0.2998733610027513,
+        "ndcg@10": 0.23821279746689172,
+        "completeness@10": 0.21505517985737088
+       }
+      },
+      "code": {
+       "queries": 1749,
+       "groups": 7,
+       "query_mean": {
+        "recall@1": 0.11863922241280732,
+        "recall@5": 0.23993710691823897,
+        "recall@10": 0.3025633695445016,
+        "ndcg@10": 0.22024615886772536,
+        "completeness@10": 0.2584333905088622
+       },
+       "group_mean": {
+        "recall@1": 0.09349260603177205,
+        "recall@5": 0.1982379135447909,
+        "recall@10": 0.25957761785060296,
+        "ndcg@10": 0.177251795345682,
+        "completeness@10": 0.23739212393472678
+       }
+      },
+      "customized": {
+       "queries": 982,
+       "groups": 9,
+       "query_mean": {
+        "recall@1": 0.06870938803219863,
+        "recall@5": 0.13640044612549704,
+        "recall@10": 0.18019469498593735,
+        "ndcg@10": 0.14027890260048473,
+        "completeness@10": 0.10692464358452139
+       },
+       "group_mean": {
+        "recall@1": 0.06646111568320008,
+        "recall@5": 0.13671058377567136,
+        "recall@10": 0.18486075068708843,
+        "ndcg@10": 0.12606510096159554,
+        "completeness@10": 0.1555535807176514
+       }
+      },
+      "unseen_source": {
+       "queries": 4410,
+       "groups": 28,
+       "query_mean": {
+        "recall@1": 0.09292274052478135,
+        "recall@5": 0.1990578771191016,
+        "recall@10": 0.2674308929921175,
+        "ndcg@10": 0.19286598886562212,
+        "completeness@10": 0.19523809523809524
+       },
+       "group_mean": {
+        "recall@1": 0.076105040959241,
+        "recall@5": 0.1711949414902456,
+        "recall@10": 0.2253786448262838,
+        "ndcg@10": 0.1611171970651119,
+        "completeness@10": 0.16405114966307516
+       }
+      },
+      "seen_source": {
+       "queries": 3551,
+       "groups": 7,
+       "query_mean": {
+        "recall@1": 0.3954472918426734,
+        "recall@5": 0.6502239476472087,
+        "recall@10": 0.7185950302396373,
+        "ndcg@10": 0.6180603907242092,
+        "completeness@10": 0.6386933258237116
+       },
+       "group_mean": {
+        "recall@1": 0.21459233674127293,
+        "recall@5": 0.36228443703751384,
+        "recall@10": 0.4096831264363351,
+        "ndcg@10": 0.34144430144599186,
+        "completeness@10": 0.36490618867512753
+       }
+      }
+     },
+     "groups": {
+      "apibank": {
+       "queries": 101,
+       "recall@1": 0.0726072607260726,
+       "recall@5": 0.15676567656765678,
+       "recall@10": 0.2838283828382838,
+       "ndcg@10": 0.17296742422603426,
+       "completeness@10": 0.16831683168316833
+      },
+      "apigen": {
+       "queries": 1000,
+       "recall@1": 0.6360833333333333,
+       "recall@5": 0.8788333333333334,
+       "recall@10": 0.932,
+       "ndcg@10": 0.8294400364071884,
+       "completeness@10": 0.891
+      },
+      "appbench": {
+       "queries": 32,
+       "recall@1": 0.0,
+       "recall@5": 0.0,
+       "recall@10": 0.015625,
+       "ndcg@10": 0.006044575113039713,
+       "completeness@10": 0.0
+      },
+      "autotools-food": {
+       "queries": 22,
+       "recall@1": 0.125,
+       "recall@5": 0.24621212121212122,
+       "recall@10": 0.3068181818181818,
+       "ndcg@10": 0.27297258877518477,
+       "completeness@10": 0.18181818181818182
+      },
+      "autotools-music": {
+       "queries": 32,
+       "recall@1": 0.0,
+       "recall@5": 0.028125,
+       "recall@10": 0.0484375,
+       "ndcg@10": 0.033139719260289496,
+       "completeness@10": 0.0
+      },
+      "autotools-weather": {
+       "queries": 11,
+       "recall@1": 0.0,
+       "recall@5": 0.0,
+       "recall@10": 0.0,
+       "ndcg@10": 0.0,
+       "completeness@10": 0.0
+      },
+      "craft-math-algebra": {
+       "queries": 280,
+       "recall@1": 0.24285714285714285,
+       "recall@5": 0.43214285714285716,
+       "recall@10": 0.5357142857142857,
+       "ndcg@10": 0.37805122180207773,
+       "completeness@10": 0.5357142857142857
+      },
+      "craft-tabmwp": {
+       "queries": 174,
+       "recall@1": 0.005747126436781609,
+       "recall@5": 0.09195402298850575,
+       "recall@10": 0.15517241379310345,
+       "ndcg@10": 0.06765677528157267,
+       "completeness@10": 0.15517241379310345
+      },
+      "craft-vqa": {
+       "queries": 200,
+       "recall@1": 0.105,
+       "recall@5": 0.18,
+       "recall@10": 0.215,
+       "ndcg@10": 0.16006587748545742,
+       "completeness@10": 0.215
+      },
+      "gorilla-huggingface": {
+       "queries": 500,
+       "recall@1": 0.042,
+       "recall@5": 0.12,
+       "recall@10": 0.174,
+       "ndcg@10": 0.10029184945080882,
+       "completeness@10": 0.174
+      },
+      "gorilla-pytorch": {
+       "queries": 43,
+       "recall@1": 0.0,
+       "recall@5": 0.046511627906976744,
+       "recall@10": 0.06976744186046512,
+       "ndcg@10": 0.03195324995148887,
+       "completeness@10": 0.06976744186046512
+      },
+      "gorilla-tensor": {
+       "queries": 55,
+       "recall@1": 0.07272727272727272,
+       "recall@5": 0.16363636363636364,
+       "recall@10": 0.2545454545454545,
+       "ndcg@10": 0.14889761325378445,
+       "completeness@10": 0.2545454545454545
+      },
+      "gpt4tools": {
+       "queries": 32,
+       "recall@1": 0.15625,
+       "recall@5": 0.34375,
+       "recall@10": 0.5,
+       "ndcg@10": 0.29581447383364035,
+       "completeness@10": 0.5
+      },
+      "gta": {
+       "queries": 14,
+       "recall@1": 0.0,
+       "recall@5": 0.0,
+       "recall@10": 0.0,
+       "ndcg@10": 0.0,
+       "completeness@10": 0.0
+      },
+      "metatool": {
+       "queries": 200,
+       "recall@1": 0.09,
+       "recall@5": 0.145,
+       "recall@10": 0.17,
+       "ndcg@10": 0.1264450280893531,
+       "completeness@10": 0.17
+      },
+      "mnms": {
+       "queries": 33,
+       "recall@1": 0.030303030303030304,
+       "recall@5": 0.12121212121212122,
+       "recall@10": 0.1717171717171717,
+       "ndcg@10": 0.12350655848248261,
+       "completeness@10": 0.030303030303030304
+      },
+      "restgpt-spotify": {
+       "queries": 40,
+       "recall@1": 0.19166666666666668,
+       "recall@5": 0.3625,
+       "recall@10": 0.39583333333333337,
+       "ndcg@10": 0.36830118539732715,
+       "completeness@10": 0.2
+      },
+      "restgpt-tmdb": {
+       "queries": 54,
+       "recall@1": 0.06481481481481481,
+       "recall@5": 0.19135802469135804,
+       "recall@10": 0.25617283950617287,
+       "ndcg@10": 0.18175825651770547,
+       "completeness@10": 0.14814814814814814
+      },
+      "reversechain": {
+       "queries": 200,
+       "recall@1": 0.01958333333333333,
+       "recall@5": 0.06708333333333333,
+       "recall@10": 0.10708333333333332,
+       "ndcg@10": 0.07905101857053973,
+       "completeness@10": 0.0
+      },
+      "rotbench": {
+       "queries": 550,
+       "recall@1": 0.05454545454545454,
+       "recall@5": 0.11636363636363636,
+       "recall@10": 0.21545454545454545,
+       "ndcg@10": 0.11908819009236163,
+       "completeness@10": 0.20909090909090908
+      },
+      "t-eval-dialog": {
+       "queries": 50,
+       "recall@1": 0.0,
+       "recall@5": 0.06,
+       "recall@10": 0.06,
+       "ndcg@10": 0.0352371901428583,
+       "completeness@10": 0.06
+      },
+      "t-eval-step": {
+       "queries": 50,
+       "recall@1": 0.04333333333333333,
+       "recall@5": 0.11699999999999999,
+       "recall@10": 0.15985714285714286,
+       "ndcg@10": 0.13099895814233953,
+       "completeness@10": 0.0
+      },
+      "taskbench-daily": {
+       "queries": 40,
+       "recall@1": 0.17291666666666666,
+       "recall@5": 0.38,
+       "recall@10": 0.41833333333333333,
+       "ndcg@10": 0.3351623576896264,
+       "completeness@10": 0.275
+      },
+      "taskbench-huggingface": {
+       "queries": 23,
+       "recall@1": 0.043478260869565216,
+       "recall@5": 0.06159420289855073,
+       "recall@10": 0.11231884057971016,
+       "ndcg@10": 0.0778047883712589,
+       "completeness@10": 0.08695652173913043
+      },
+      "taskbench-multimedia": {
+       "queries": 40,
+       "recall@1": 0.08125,
+       "recall@5": 0.21458333333333335,
+       "recall@10": 0.24791666666666665,
+       "ndcg@10": 0.1629178622032232,
+       "completeness@10": 0.225
+      },
+      "tool-be-honest": {
+       "queries": 350,
+       "recall@1": 0.06349319727891156,
+       "recall@5": 0.14270068027210886,
+       "recall@10": 0.19986054421768706,
+       "ndcg@10": 0.18473053499540315,
+       "completeness@10": 0.0
+      },
+      "toolace": {
+       "queries": 1000,
+       "recall@1": 0.4539166666666667,
+       "recall@5": 0.7209785714285714,
+       "recall@10": 0.7915142857142857,
+       "ndcg@10": 0.6528732703850593,
+       "completeness@10": 0.756
+      },
+      "toolalpaca": {
+       "queries": 94,
+       "recall@1": 0.13829787234042554,
+       "recall@5": 0.2872340425531915,
+       "recall@10": 0.3723404255319149,
+       "ndcg@10": 0.24737638806883802,
+       "completeness@10": 0.3723404255319149
+      },
+      "toolbench": {
+       "queries": 1100,
+       "recall@1": 0.27384848484848484,
+       "recall@5": 0.6186969696969696,
+       "recall@10": 0.7181818181818181,
+       "ndcg@10": 0.6248589702677364,
+       "completeness@10": 0.5318181818181819
+      },
+      "toolbench-sam": {
+       "queries": 197,
+       "recall@1": 0.025380710659898477,
+       "recall@5": 0.03553299492385787,
+       "recall@10": 0.04568527918781726,
+       "ndcg@10": 0.0334522579796034,
+       "completeness@10": 0.04568527918781726
+      },
+      "toolemu": {
+       "queries": 38,
+       "recall@1": 0.0,
+       "recall@5": 0.05263157894736842,
+       "recall@10": 0.05263157894736842,
+       "ndcg@10": 0.02631578947368421,
+       "completeness@10": 0.05263157894736842
+      },
+      "tooleyes": {
+       "queries": 95,
+       "recall@1": 0.09473684210526316,
+       "recall@5": 0.24210526315789474,
+       "recall@10": 0.29473684210526313,
+       "ndcg@10": 0.1833871740141155,
+       "completeness@10": 0.29473684210526313
+      },
+      "toolink": {
+       "queries": 497,
+       "recall@1": 0.18611670020120724,
+       "recall@5": 0.353420523138833,
+       "recall@10": 0.41284372904091216,
+       "ndcg@10": 0.35384598019458396,
+       "completeness@10": 0.2575452716297787
+      },
+      "toollens": {
+       "queries": 314,
+       "recall@1": 0.0,
+       "recall@5": 0.0021231422505307855,
+       "recall@10": 0.005307855626326964,
+       "ndcg@10": 0.002421725732831584,
+       "completeness@10": 0.0031847133757961785
+      },
+      "ultratool": {
+       "queries": 500,
+       "recall@1": 0.14713333333333334,
+       "recall@5": 0.3494,
+       "recall@10": 0.47968571428571427,
+       "ndcg@10": 0.35456273829357826,
+       "completeness@10": 0.284
+      }
+     }
+    },
+    "instruction": {
+     "all": {
+      "queries": 7961,
+      "groups": 35,
+      "query_mean": {
+       "recall@1": 0.23252388130230112,
+       "recall@5": 0.43180116161525534,
+       "recall@10": 0.5101515722480425,
+       "ndcg@10": 0.40416010932133756,
+       "completeness@10": 0.4326089687225223
+      },
+      "group_mean": {
+       "recall@1": 0.12553503667528002,
+       "recall@5": 0.2547363079852786,
+       "recall@10": 0.3228559720959756,
+       "ndcg@10": 0.23779689435375445,
+       "completeness@10": 0.2562785482189843
+      }
+     },
+     "splits": {
+      "web": {
+       "queries": 5230,
+       "groups": 19,
+       "query_mean": {
+        "recall@1": 0.25664435946462716,
+        "recall@5": 0.4781949376308841,
+        "recall@10": 0.5566958026040244,
+        "ndcg@10": 0.4482878322730774,
+        "completeness@10": 0.4682600382409178
+       },
+       "group_mean": {
+        "recall@1": 0.11930957980377907,
+        "recall@5": 0.24732381949259905,
+        "recall@10": 0.31037790965964657,
+        "ndcg@10": 0.23886823848168548,
+        "completeness@10": 0.21354509671609279
+       }
+      },
+      "code": {
+       "queries": 1749,
+       "groups": 7,
+       "query_mean": {
+        "recall@1": 0.25659424433009337,
+        "recall@5": 0.45838574423480083,
+        "recall@10": 0.5520106727653897,
+        "ndcg@10": 0.42022925315886717,
+        "completeness@10": 0.5048599199542596
+       },
+       "group_mean": {
+        "recall@1": 0.22246753533137434,
+        "recall@5": 0.4123772708214209,
+        "recall@10": 0.5034621307797978,
+        "ndcg@10": 0.3674978426756311,
+        "completeness@10": 0.4797580012406582
+       }
+      },
+      "customized": {
+       "queries": 982,
+       "groups": 9,
+       "query_mean": {
+        "recall@1": 0.06119071864998545,
+        "recall@5": 0.13736543497235962,
+        "recall@10": 0.18770972747551157,
+        "ndcg@10": 0.1405216942404427,
+        "completeness@10": 0.11405295315682282
+       },
+       "group_mean": {
+        "recall@1": 0.06328572444926417,
+        "recall@5": 0.14777525704171357,
+        "recall@10": 0.20872709159636418,
+        "ndcg@10": 0.13465665249999603,
+        "completeness@10": 0.17267626015267556
+       }
+      },
+      "unseen_source": {
+       "queries": 4410,
+       "groups": 28,
+       "query_mean": {
+        "recall@1": 0.15947602850664075,
+        "recall@5": 0.30978134110787175,
+        "recall@10": 0.38789655544757584,
+        "ndcg@10": 0.29269414356862994,
+        "completeness@10": 0.31519274376417233
+       },
+       "group_mean": {
+        "recall@1": 0.11307496237260697,
+        "recall@5": 0.23706347397647312,
+        "recall@10": 0.3092982323292452,
+        "ndcg@10": 0.2223191583640703,
+        "completeness@10": 0.23733930873219358
+       }
+      },
+      "seen_source": {
+       "queries": 3551,
+       "groups": 7,
+       "query_mean": {
+        "recall@1": 0.3232422791701868,
+        "recall@5": 0.5833380268468976,
+        "recall@10": 0.6619805286237277,
+        "ndcg@10": 0.5425901033989046,
+        "completeness@10": 0.5784286116586876
+       },
+       "group_mean": {
+        "recall@1": 0.17537533388597218,
+        "recall@5": 0.32542764402050045,
+        "recall@10": 0.37708693116289743,
+        "ndcg@10": 0.29970783831249115,
+        "completeness@10": 0.3320355061661472
+       }
+      }
+     },
+     "groups": {
+      "apibank": {
+       "queries": 101,
+       "recall@1": 0.024752475247524754,
+       "recall@5": 0.11056105610561055,
+       "recall@10": 0.1452145214521452,
+       "ndcg@10": 0.08525956881469451,
+       "completeness@10": 0.07920792079207921
+      },
+      "apigen": {
+       "queries": 1000,
+       "recall@1": 0.4835,
+       "recall@5": 0.7579166666666667,
+       "recall@10": 0.83325,
+       "ndcg@10": 0.6871712492738946,
+       "completeness@10": 0.781
+      },
+      "appbench": {
+       "queries": 32,
+       "recall@1": 0.0,
+       "recall@5": 0.0,
+       "recall@10": 0.0,
+       "ndcg@10": 0.0,
+       "completeness@10": 0.0
+      },
+      "autotools-food": {
+       "queries": 22,
+       "recall@1": 0.09469696969696971,
+       "recall@5": 0.17045454545454544,
+       "recall@10": 0.30303030303030304,
+       "ndcg@10": 0.23417652433586292,
+       "completeness@10": 0.18181818181818182
+      },
+      "autotools-music": {
+       "queries": 32,
+       "recall@1": 0.0,
+       "recall@5": 0.0140625,
+       "recall@10": 0.0359375,
+       "ndcg@10": 0.02153202507626088,
+       "completeness@10": 0.0
+      },
+      "autotools-weather": {
+       "queries": 11,
+       "recall@1": 0.0,
+       "recall@5": 0.0,
+       "recall@10": 0.0,
+       "ndcg@10": 0.0,
+       "completeness@10": 0.0
+      },
+      "craft-math-algebra": {
+       "queries": 280,
+       "recall@1": 0.5285714285714286,
+       "recall@5": 0.7678571428571429,
+       "recall@10": 0.8607142857142858,
+       "ndcg@10": 0.692087190173868,
+       "completeness@10": 0.8607142857142858
+      },
+      "craft-tabmwp": {
+       "queries": 174,
+       "recall@1": 0.20114942528735633,
+       "recall@5": 0.47701149425287354,
+       "recall@10": 0.6206896551724138,
+       "ndcg@10": 0.3969642611906862,
+       "completeness@10": 0.6206896551724138
+      },
+      "craft-vqa": {
+       "queries": 200,
+       "recall@1": 0.32,
+       "recall@5": 0.595,
+       "recall@10": 0.725,
+       "ndcg@10": 0.5054581396286959,
+       "completeness@10": 0.725
+      },
+      "gorilla-huggingface": {
+       "queries": 500,
+       "recall@1": 0.09,
+       "recall@5": 0.206,
+       "recall@10": 0.29,
+       "ndcg@10": 0.17614771996509992,
+       "completeness@10": 0.29
+      },
+      "gorilla-pytorch": {
+       "queries": 43,
+       "recall@1": 0.023255813953488372,
+       "recall@5": 0.06976744186046512,
+       "recall@10": 0.06976744186046512,
+       "ndcg@10": 0.04794433282895001,
+       "completeness@10": 0.06976744186046512
+      },
+      "gorilla-tensor": {
+       "queries": 55,
+       "recall@1": 0.09090909090909091,
+       "recall@5": 0.23636363636363636,
+       "recall@10": 0.34545454545454546,
+       "ndcg@10": 0.21217715576282886,
+       "completeness@10": 0.34545454545454546
+      },
+      "gpt4tools": {
+       "queries": 32,
+       "recall@1": 0.25,
+       "recall@5": 0.53125,
+       "recall@10": 0.75,
+       "ndcg@10": 0.4504679817298036,
+       "completeness@10": 0.75
+      },
+      "gta": {
+       "queries": 14,
+       "recall@1": 0.0,
+       "recall@5": 0.0,
+       "recall@10": 0.07142857142857142,
+       "ndcg@10": 0.027000150028345642,
+       "completeness@10": 0.0
+      },
+      "metatool": {
+       "queries": 200,
+       "recall@1": 0.085,
+       "recall@5": 0.1425,
+       "recall@10": 0.1725,
+       "ndcg@10": 0.12424758193405636,
+       "completeness@10": 0.17
+      },
+      "mnms": {
+       "queries": 33,
+       "recall@1": 0.06060606060606061,
+       "recall@5": 0.21717171717171715,
+       "recall@10": 0.30808080808080807,
+       "ndcg@10": 0.23366281849656054,
+       "completeness@10": 0.06060606060606061
+      },
+      "restgpt-spotify": {
+       "queries": 40,
+       "recall@1": 0.26041666666666663,
+       "recall@5": 0.4604166666666667,
+       "recall@10": 0.4833333333333333,
+       "ndcg@10": 0.4541634861495766,
+       "completeness@10": 0.2
+      },
+      "restgpt-tmdb": {
+       "queries": 54,
+       "recall@1": 0.12037037037037036,
+       "recall@5": 0.28703703703703703,
+       "recall@10": 0.3950617283950617,
+       "ndcg@10": 0.29803661246582114,
+       "completeness@10": 0.09259259259259259
+      },
+      "reversechain": {
+       "queries": 200,
+       "recall@1": 0.02333333333333333,
+       "recall@5": 0.06083333333333333,
+       "recall@10": 0.10666666666666666,
+       "ndcg@10": 0.07578742823285162,
+       "completeness@10": 0.005
+      },
+      "rotbench": {
+       "queries": 550,
+       "recall@1": 0.06272727272727273,
+       "recall@5": 0.14,
+       "recall@10": 0.2081818181818182,
+       "ndcg@10": 0.12252271774046475,
+       "completeness@10": 0.2
+      },
+      "t-eval-dialog": {
+       "queries": 50,
+       "recall@1": 0.0,
+       "recall@5": 0.12,
+       "recall@10": 0.16,
+       "ndcg@10": 0.07576896557316166,
+       "completeness@10": 0.16
+      },
+      "t-eval-step": {
+       "queries": 50,
+       "recall@1": 0.025,
+       "recall@5": 0.08333333333333331,
+       "recall@10": 0.13466666666666666,
+       "ndcg@10": 0.09866780214071272,
+       "completeness@10": 0.0
+      },
+      "taskbench-daily": {
+       "queries": 40,
+       "recall@1": 0.11041666666666668,
+       "recall@5": 0.15833333333333333,
+       "recall@10": 0.23833333333333334,
+       "ndcg@10": 0.1848525716350473,
+       "completeness@10": 0.15
+      },
+      "taskbench-huggingface": {
+       "queries": 23,
+       "recall@1": 0.0,
+       "recall@5": 0.11050724637681159,
+       "recall@10": 0.12862318840579712,
+       "ndcg@10": 0.07449160082646035,
+       "completeness@10": 0.08695652173913043
+      },
+      "taskbench-multimedia": {
+       "queries": 40,
+       "recall@1": 0.05,
+       "recall@5": 0.08125,
+       "recall@10": 0.13541666666666669,
+       "ndcg@10": 0.0839652732049011,
+       "completeness@10": 0.125
+      },
+      "tool-be-honest": {
+       "queries": 350,
+       "recall@1": 0.05739795918367347,
+       "recall@5": 0.13457482993197278,
+       "recall@10": 0.19844557823129252,
+       "ndcg@10": 0.18222948764643232,
+       "completeness@10": 0.0
+      },
+      "toolace": {
+       "queries": 1000,
+       "recall@1": 0.3648333333333333,
+       "recall@5": 0.63625,
+       "recall@10": 0.7215928571428571,
+       "ndcg@10": 0.5614997448324016,
+       "completeness@10": 0.689
+      },
+      "toolalpaca": {
+       "queries": 94,
+       "recall@1": 0.11702127659574468,
+       "recall@5": 0.2765957446808511,
+       "recall@10": 0.35106382978723405,
+       "ndcg@10": 0.22908218074277764,
+       "completeness@10": 0.35106382978723405
+      },
+      "toolbench": {
+       "queries": 1100,
+       "recall@1": 0.26227272727272727,
+       "recall@5": 0.5910454545454545,
+       "recall@10": 0.6903333333333334,
+       "ndcg@10": 0.5952435590797099,
+       "completeness@10": 0.5
+      },
+      "toolbench-sam": {
+       "queries": 197,
+       "recall@1": 0.01015228426395939,
+       "recall@5": 0.0532994923857868,
+       "recall@10": 0.07106598984771574,
+       "ndcg@10": 0.04042561638718718,
+       "completeness@10": 0.07106598984771574
+      },
+      "toolemu": {
+       "queries": 38,
+       "recall@1": 0.05263157894736842,
+       "recall@5": 0.10526315789473684,
+       "recall@10": 0.13157894736842105,
+       "ndcg@10": 0.08589499714228227,
+       "completeness@10": 0.13157894736842105
+      },
+      "tooleyes": {
+       "queries": 95,
+       "recall@1": 0.06315789473684211,
+       "recall@5": 0.25263157894736843,
+       "recall@10": 0.3473684210526316,
+       "ndcg@10": 0.1944023850448974,
+       "completeness@10": 0.3473684210526316
+      },
+      "toolink": {
+       "queries": 497,
+       "recall@1": 0.3033869885982562,
+       "recall@5": 0.5346411804158282,
+       "recall@10": 0.6126089872568745,
+       "ndcg@10": 0.541706099179289,
+       "completeness@10": 0.44668008048289737
+      },
+      "toollens": {
+       "queries": 314,
+       "recall@1": 0.0,
+       "recall@5": 0.0021231422505307855,
+       "recall@10": 0.007430997876857749,
+       "ndcg@10": 0.0034261091823931285,
+       "completeness@10": 0.0031847133757961785
+      },
+      "ultratool": {
+       "queries": 500,
+       "recall@1": 0.2581666666666667,
+       "recall@5": 0.5317190476190476,
+       "recall@10": 0.6471190476190476,
+       "ndcg@10": 0.5264279659354304,
+       "completeness@10": 0.476
+      }
+     }
+    }
+   }
+  },
+  "livemcpbench": {
+   "tools": 527,
+   "queries": 94,
+   "notes": {
+    "tasks": 95,
+    "gold_mentions": 256,
+    "gold_mentions_not_in_catalogue": 5,
+    "gold_mentions_with_a_name_on_several_servers": 29,
+    "tasks_dropped_without_gold": 1
+   },
+   "settings": {
+    "query": {
+     "all": {
+      "queries": 94,
+      "groups": 6,
+      "query_mean": {
+       "recall@1": 0.11613475177304963,
+       "recall@5": 0.3419452887537994,
+       "recall@10": 0.41917426545086117,
+       "ndcg@10": 0.32382953013287624,
+       "completeness@10": 0.2127659574468085
+      },
+      "group_mean": {
+       "recall@1": 0.11137566137566136,
+       "recall@5": 0.33994708994708994,
+       "recall@10": 0.4091600529100529,
+       "ndcg@10": 0.31767004068410565,
+       "completeness@10": 0.19074074074074074
+      },
+      "ci95": {
+       "recall@1": [
+        0.07624113475177305,
+        0.15780141843971632
+       ],
+       "recall@5": [
+        0.2712765957446808,
+        0.4146403242147923
+       ],
+       "recall@10": [
+        0.34508611955420465,
+        0.49189463019250257
+       ],
+       "ndcg@10": [
+        0.2624087616744296,
+        0.3861608617791585
+       ],
+       "completeness@10": [
+        0.1276595744680851,
+        0.2978723404255319
+       ]
+      }
+     },
+     "splits": {},
+     "groups": {
+      "Finance": {
+       "queries": 14,
+       "recall@1": 0.08928571428571429,
+       "recall@5": 0.3392857142857143,
+       "recall@10": 0.425,
+       "ndcg@10": 0.3052515697632144,
+       "completeness@10": 0.14285714285714285
+      },
+      "Leisure": {
+       "queries": 14,
+       "recall@1": 0.18452380952380953,
+       "recall@5": 0.4107142857142857,
+       "recall@10": 0.44642857142857145,
+       "ndcg@10": 0.39694876640542337,
+       "completeness@10": 0.35714285714285715
+      },
+      "Lifestyle": {
+       "queries": 15,
+       "recall@1": 0.13333333333333333,
+       "recall@5": 0.4222222222222222,
+       "recall@10": 0.5222222222222223,
+       "ndcg@10": 0.36788673662864285,
+       "completeness@10": 0.26666666666666666
+      },
+      "Office": {
+       "queries": 30,
+       "recall@1": 0.10833333333333334,
+       "recall@5": 0.3,
+       "recall@10": 0.40555555555555556,
+       "ndcg@10": 0.30158411374869026,
+       "completeness@10": 0.26666666666666666
+      },
+      "Shopping": {
+       "queries": 9,
+       "recall@1": 0.0,
+       "recall@5": 0.16666666666666666,
+       "recall@10": 0.2222222222222222,
+       "ndcg@10": 0.12294734215495479,
+       "completeness@10": 0.1111111111111111
+      },
+      "Travel": {
+       "queries": 12,
+       "recall@1": 0.15277777777777776,
+       "recall@5": 0.40079365079365076,
+       "recall@10": 0.43353174603174605,
+       "ndcg@10": 0.4114017154037082,
+       "completeness@10": 0.0
+      }
+     }
+    }
+   }
+  }
+ }
+}

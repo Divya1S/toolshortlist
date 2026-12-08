@@ -1,0 +1,70 @@
+{
+ "run": "train-no-hard-negatives-s0",
+ "config": {
+  "name": "no-hard-negatives",
+  "description": "Ablation: in-batch negatives only.",
+  "model": {
+   "base": "BAAI/bge-small-en-v1.5",
+   "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+   "pooling": "cls",
+   "query_template": "Represent this sentence for searching relevant passages: {query}",
+   "eval_max_length": 512
+  },
+  "data": {
+   "text_mode": "full",
+   "hard_negatives": false
+  },
+  "training": {
+   "batch_size": 64,
+   "epochs": 1,
+   "learning_rate": 2e-05,
+   "warmup": 0.1,
+   "temperature": 0.05,
+   "query_max_length": 128,
+   "doc_max_length": 256,
+   "validate_every": 500
+  }
+ },
+ "seed": 0,
+ "steps": 3111,
+ "data": {
+  "rows_after_exclusion": 207792,
+  "train_rows": 199109,
+  "validation_rows": 1000,
+  "dropped_rows": 7485,
+  "tools": 41734,
+  "validation_corpus": 10500,
+  "limit": null,
+  "miner": null,
+  "mine_ranks": [
+   4,
+   30
+  ],
+  "negatives_per_query": 8
+ },
+ "best": {
+  "step": 3111,
+  "loss": 0.3474,
+  "lr": 0.0,
+  "seconds": 1730.4,
+  "validation": {
+   "ndcg@10": 0.8969364036913671,
+   "recall@10": 0.95
+  }
+ },
+ "minutes": 30.5,
+ "environment": {
+  "python": "3.13.15",
+  "machine": "x86_64",
+  "device": "cuda",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.16.1",
+  "numpy": "2.1.3"
+ },
+ "dataset_revisions": {
+  "mangopy/ToolRet-Queries": "b8c76ad3349ff17497b6bdb28bb5b8f61a0f6445",
+  "mangopy/ToolRet-Tools": "e06c38c75612b6536bd959e08cdd345894aba6a7",
+  "mangopy/ToolRet-Training-20w": "fdf5a317455b1e60785de7ba587496aa6cc878e4",
+  "ICIP/LiveMCPBench": "ddea2d24196638bc4026c4cb891f679d0357bfd0"
+ }
+}

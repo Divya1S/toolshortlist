@@ -77,3 +77,19 @@ nDCG@10 under the paper's protocol and its aggregation: the mean over tasks with
 | query alone, with the released code's empty 'Instruct:' prefix | seen-source | 3551 | 41.01 | 50.34 | +9.34 | 52.08 | 61.73 | +9.66 |
 | with instruction | unseen-source | 4410 | 31.84 | 39.32 | +7.48 | 41.16 | 49.00 | +7.84 |
 | with instruction | seen-source | 3551 | 47.12 | 52.84 | +5.72 | 57.77 | 62.86 | +5.09 |
+
+## 6. Trained models (Stage 2)
+
+Each row is one training config; seeds are averaged and the spread is the sample standard deviation. Every ablation changes one thing from `default`. The untrained references are the Stage 1 baselines from section 1. Query alone, mean over queries.
+
+| Run | Base model | Tool text | Hard negatives | Seeds | Unseen nDCG@10 | Unseen R@10 | Unseen C@10 | Seen nDCG@10 | LiveMCPBench R@5 | LiveMCPBench nDCG@10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| trained: default | bge-small-en-v1.5 | full | on | 3 | 25.01 ± 0.47 | 32.64 ± 0.54 | 24.39 ± 0.35 | 64.79 ± 0.20 | 38.51 ± 3.12 | 37.32 ± 1.25 |
+| trained: base-minilm | all-MiniLM-L6-v2 | full | on | 1 | 24.55 | 31.50 | 23.40 | 62.95 | 40.82 | 39.70 |
+| trained: base-bge-base | bge-base-en-v1.5 | full | on | 1 | 23.63 | 30.34 | 21.04 | 65.00 | 43.42 | 40.15 |
+| trained: no-hard-negatives | bge-small-en-v1.5 | full | off | 1 | 28.40 | 36.25 | 27.10 | 63.32 | 45.61 | 42.81 |
+| untrained: bm25 |  |  |  |  | 20.72 | 26.90 | 19.71 | 39.30 | 33.40 | 33.77 |
+| untrained: all-MiniLM-L6-v2 |  |  |  |  | 15.59 | 21.07 | 15.56 | 30.44 | 31.95 | 31.28 |
+| untrained: bge-small-en-v1.5 |  |  |  |  | 19.06 | 25.33 | 18.98 | 40.91 | 35.53 | 39.19 |
+| untrained: bge-base-en-v1.5 |  |  |  |  | 21.29 | 28.30 | 21.11 | 43.18 | 42.53 | 42.26 |
+| untrained: rrf-bm25-bge-small-en-v1.5 |  |  |  |  | 22.50 | 30.18 | 22.74 | 44.09 | 36.98 | 38.99 |
