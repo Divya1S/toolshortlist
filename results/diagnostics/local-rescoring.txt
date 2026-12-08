@@ -1,0 +1,12 @@
+# perquery.py run 2026-11-17 on the development laptop (Apple GPU, fp16); checkpoints were trained and first scored on Kaggle
+bm25                               unseen nDCG@10 here 20.72 vs results file 20.72 | LiveMCPBench here 33.77 vs 33.77 | 3s
+bge-small-en-v1.5                  unseen nDCG@10 here 19.06 vs results file 19.06 | LiveMCPBench here 39.19 vs 39.19 | 4s
+bge-base-en-v1.5                   unseen nDCG@10 here 21.29 vs results file 21.29 | LiveMCPBench here 42.26 vs 42.26 | 3s
+rrf-bm25-bge-small-en-v1.5         unseen nDCG@10 here 22.50 vs results file 22.50 | LiveMCPBench here 38.99 vs 38.99 | 7s
+rrf-bm25-bge-base-en-v1.5          unseen nDCG@10 here 23.85 vs results file 23.85 | LiveMCPBench here 38.63 vs 38.63 | 7s
+train-default-s0                   unseen nDCG@10 here 24.47 vs results file 24.48 | LiveMCPBench here 37.22 vs 37.22 | 282s
+train-no-hard-negatives-s0         unseen nDCG@10 here 28.38 vs results file 28.40 | LiveMCPBench here 42.81 vs 42.81 | 355s
+train-default-s1                   unseen nDCG@10 here 25.32 vs results file 25.33 | LiveMCPBench here 36.12 vs 36.12 | 573s
+train-default-s2                   unseen nDCG@10 here 25.23 vs results file 25.24 | LiveMCPBench here 38.58 vs 38.62 | 522s
+train-base-minilm-s0               unseen nDCG@10 here 24.53 vs results file 24.55 | LiveMCPBench here 39.97 vs 39.70 | 178s
+train-base-bge-base-s0             unseen nDCG@10 here 23.63 vs results file 23.63 | LiveMCPBench here 40.15 vs 40.15 | 1096s

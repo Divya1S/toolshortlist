@@ -1,0 +1,50 @@
+# format_census.py run 2026-11-17
+training pool: 41737 tools, 23639 ever a positive
+
+training formats (first 6 keys) | tools | ever positive | never positive
+  description,name,parameters,required                                    15796   9729   6067
+  api_description,api_name,category_name,method,optional_parameters,requ  11602      0  11602
+  category_name,description,method,name,optional_parameters,required_par  10734  10734      0
+  description,name,parameters                                              3605   3176    429
+
+1 formats appear only as negatives, covering 11602 tools
+
+eval task | gold labels | in a never-positive training format | in a format absent from training
+  apibank                    172    0.0%  100.0%
+  apigen                    1326    0.0%    0.0%
+  appbench                    66    0.0%  100.0%
+  autotools-food              54    0.0%  100.0%
+  autotools-music            140    0.0%  100.0%
+  autotools-weather           41    0.0%  100.0%
+  craft-math-algebra         280    0.0%  100.0%
+  craft-tabmwp               174    0.0%  100.0%
+  craft-vqa                  200    0.0%  100.0%
+  gorilla-huggingface        500    0.0%  100.0%
+  gorilla-pytorch             43    0.0%  100.0%
+  gorilla-tensor              55    0.0%  100.0%
+  gpt4tools                   32    0.0%    0.0%
+  gta                         28    0.0%  100.0%
+  metatool                   221    0.0%  100.0%
+  mnms                        85    0.0%  100.0%
+  restgpt-spotify             97    0.0%  100.0%
+  restgpt-tmdb               124    0.0%  100.0%
+  reversechain               585    0.0%  100.0%
+  rotbench                   574    0.0%    0.0%
+  t-eval-dialog               50    0.0%  100.0%
+  t-eval-step                179    0.0%  100.0%
+  taskbench-daily            104    0.0%  100.0%
+  taskbench-huggingface       63    0.0%  100.0%
+  taskbench-multimedia       105    0.0%  100.0%
+  tool-be-honest            1466    0.0%  100.0%
+  toolace                   1402    0.0%    0.0%
+  toolalpaca                  94    0.0%  100.0%
+  toolbench                 2629    0.0%    0.0%
+  toolbench-sam              206    0.0%  100.0%
+  toolemu                     52    0.0%  100.0%
+  tooleyes                    95    0.0%  100.0%
+  toolink                   1022    0.0%  100.0%
+  toollens                   818    0.0%    0.0%
+  ultratool                 1024    0.0%  100.0%
+
+example never-positive formats:
+   11602 tools: api_description,api_name,category_name,method,optional_parameters,required_parameters

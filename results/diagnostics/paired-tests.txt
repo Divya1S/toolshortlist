@@ -1,0 +1,53 @@
+# paired.py: 10000 resamples, seed 0; default = per-query mean of seeds 0-2; no-hard-negatives = seed 0 only
+
+unseen-source ToolRet, ndcg@10: default minus reference (4410 queries, 28 tasks)
+  vs bm25, resampling queries                                 +4.29  95% CI [ +3.42,  +5.17]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs bm25, resampling tasks                                   +2.74  95% CI [ -0.80,  +6.54]  share of resamples <= 0: 0.0660  interval includes 0
+  vs bge-small-en-v1.5, resampling queries                    +5.94  95% CI [ +5.15,  +6.74]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs bge-small-en-v1.5, resampling tasks                      +2.83  95% CI [ -2.39,  +8.55]  share of resamples <= 0: 0.1525  interval includes 0
+  vs bge-base-en-v1.5, resampling queries                     +3.72  95% CI [ +2.86,  +4.59]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs bge-base-en-v1.5, resampling tasks                       -0.10  95% CI [ -5.39,  +5.59]  share of resamples <= 0: 0.5200  interval includes 0
+  vs rrf-bm25-bge-small-en-v1.5, resampling queries           +2.50  95% CI [ +1.72,  +3.30]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs rrf-bm25-bge-small-en-v1.5, resampling tasks             -0.03  95% CI [ -4.03,  +4.05]  share of resamples <= 0: 0.5101  interval includes 0
+  vs rrf-bm25-bge-base-en-v1.5, resampling queries            +1.16  95% CI [ +0.33,  +2.00]  share of resamples <= 0: 0.0041  interval excludes 0
+  vs rrf-bm25-bge-base-en-v1.5, resampling tasks              -1.69  95% CI [ -5.90,  +2.36]  share of resamples <= 0: 0.7891  interval includes 0
+
+unseen-source ToolRet, ndcg@10: no-hard-negatives minus reference (4410 queries, 28 tasks)
+  vs bm25, resampling queries                                 +7.66  95% CI [ +6.76,  +8.60]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs bm25, resampling tasks                                   +8.70  95% CI [ +3.88, +13.74]  share of resamples <= 0: 0.0007  interval excludes 0
+  vs bge-small-en-v1.5, resampling queries                    +9.32  95% CI [ +8.55, +10.12]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs bge-small-en-v1.5, resampling tasks                      +8.79  95% CI [ +3.92, +14.63]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs bge-base-en-v1.5, resampling queries                     +7.09  95% CI [ +6.25,  +7.96]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs bge-base-en-v1.5, resampling tasks                       +5.86  95% CI [ +1.10, +11.30]  share of resamples <= 0: 0.0071  interval excludes 0
+  vs rrf-bm25-bge-small-en-v1.5, resampling queries           +5.88  95% CI [ +5.09,  +6.69]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs rrf-bm25-bge-small-en-v1.5, resampling tasks             +5.93  95% CI [ +1.07, +10.86]  share of resamples <= 0: 0.0089  interval excludes 0
+  vs rrf-bm25-bge-base-en-v1.5, resampling queries            +4.54  95% CI [ +3.69,  +5.39]  share of resamples <= 0: 0.0000  interval excludes 0
+  vs rrf-bm25-bge-base-en-v1.5, resampling tasks              +4.27  95% CI [ -0.69,  +9.04]  share of resamples <= 0: 0.0454  interval includes 0
+
+unseen-source ToolRet, ndcg@10: no-hard-negatives minus default
+  resampling queries                                          +3.38  95% CI [ +2.86,  +3.89]  share of resamples <= 0: 0.0000  interval excludes 0
+  resampling tasks                                            +5.96  95% CI [ +2.87,  +9.21]  share of resamples <= 0: 0.0000  interval excludes 0
+
+LiveMCPBench, ndcg@10: default minus reference (94 queries, paired)
+  vs bm25                                                     +3.53  95% CI [ -2.82,  +9.94]  share of resamples <= 0: 0.1381  interval includes 0
+  vs bge-small-en-v1.5                                        -1.89  95% CI [ -6.57,  +2.94]  share of resamples <= 0: 0.7908  interval includes 0
+  vs bge-base-en-v1.5                                         -4.95  95% CI [-10.07,  +0.05]  share of resamples <= 0: 0.9728  interval includes 0
+  power: sd of the paired per-query difference vs bge-small-en-v1.5 is 23.3 points; 95% half-width at n=94: 4.7, n=150: 3.7, n=300: 2.6, n=600: 1.9
+
+LiveMCPBench, ndcg@10: no-hard-negatives minus reference (94 queries, paired)
+  vs bm25                                                     +9.03  95% CI [ +3.03, +15.19]  share of resamples <= 0: 0.0008  interval excludes 0
+  vs bge-small-en-v1.5                                        +3.61  95% CI [ -0.82,  +8.34]  share of resamples <= 0: 0.0579  interval includes 0
+  vs bge-base-en-v1.5                                         +0.55  95% CI [ -4.12,  +5.42]  share of resamples <= 0: 0.4140  interval includes 0
+  power: sd of the paired per-query difference vs bge-small-en-v1.5 is 22.6 points; 95% half-width at n=94: 4.6, n=150: 3.6, n=300: 2.6, n=600: 1.8
+
+LiveMCPBench, recall@5: default minus reference (94 queries, paired)
+  vs bm25                                                     +5.11  95% CI [ -2.54, +13.06]  share of resamples <= 0: 0.0982  interval includes 0
+  vs bge-small-en-v1.5                                        +2.97  95% CI [ -2.52,  +8.74]  share of resamples <= 0: 0.1444  interval includes 0
+  vs bge-base-en-v1.5                                         -4.02  95% CI [-10.17,  +1.86]  share of resamples <= 0: 0.9019  interval includes 0
+  power: sd of the paired per-query difference vs bge-small-en-v1.5 is 27.9 points; 95% half-width at n=94: 5.6, n=150: 4.5, n=300: 3.2, n=600: 2.2
+
+LiveMCPBench, recall@5: no-hard-negatives minus reference (94 queries, paired)
+  vs bm25                                                    +12.21  95% CI [ +5.56, +19.24]  share of resamples <= 0: 0.0001  interval excludes 0
+  vs bge-small-en-v1.5                                       +10.07  95% CI [ +3.46, +17.13]  share of resamples <= 0: 0.0009  interval excludes 0
+  vs bge-base-en-v1.5                                         +3.08  95% CI [ -2.42,  +8.69]  share of resamples <= 0: 0.1358  interval includes 0
+  power: sd of the paired per-query difference vs bge-small-en-v1.5 is 33.8 points; 95% half-width at n=94: 6.8, n=150: 5.4, n=300: 3.8, n=600: 2.7

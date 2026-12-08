@@ -1,0 +1,9 @@
+# negatives_census.py run 2026-11-17; repeats train.py's mining on the training rows
+# negatives_census.py: 199109 training rows, 41734 tools in the mining pool
+pool: 18100 tools are never a positive (43.4%); 11602 have a top-level api_* key (27.8%), of which ever a positive: 0
+rows with at least one mined negative: 199109 of 199109; negatives listed: 1592872 (up to 8 per row, ranks 5-30)
+listed negatives that are never a positive in the training set: 698074 (43.8%)
+listed negatives with a top-level api_* key: 503717 (31.6%)
+expected share of the negatives drawn in one epoch (one per row, uniform over its list): never-positive 43.8%, api_* key 31.6%
+listed negatives that are held-out validation tools: 8831 (0.55%)
+documents per training step with hard negatives on: 64 positives + 64 mined negatives, every query scored against all 128

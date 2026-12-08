@@ -1,0 +1,40 @@
+# probe.py run 2026-11-02; gold cosine between 60 gorilla-huggingface queries and their gold tool after perturbing the tool document
+== trained-bge-base; keys of a gorilla doc: ['api_arguments', 'api_call', 'description', 'domain', 'example_code', 'framework', 'functionality', 'name', 'performance', 'python_environment_requirements']
+  raw                                                                      gold cos -0.017 | gold top-1 among these 60 docs   7% | mean doc-doc cos 0.819
+  drop example_code                                                        gold cos -0.007 | gold top-1 among these 60 docs  13% | mean doc-doc cos 0.812
+  drop example_code, performance, python_environment_requirements          gold cos -0.011 | gold top-1 among these 60 docs   5% | mean doc-doc cos 0.774
+  drop api_call, api_arguments                                             gold cos  0.403 | gold top-1 among these 60 docs  50% | mean doc-doc cos 0.550
+  drop domain, framework                                                   gold cos -0.084 | gold top-1 among these 60 docs  20% | mean doc-doc cos 0.929
+  keep functionality, description                                          gold cos  0.456 | gold top-1 among these 60 docs  37% | mean doc-doc cos 0.421
+  keep description only                                                    gold cos  0.436 | gold top-1 among these 60 docs  38% | mean doc-doc cos 0.454
+  rename api_call->name, functionality->description, drop the rest         gold cos  0.448 | gold top-1 among these 60 docs  40% | mean doc-doc cos 0.423
+  values joined as plain text                                              gold cos  0.415 | gold top-1 among these 60 docs  50% | mean doc-doc cos 0.534
+  control: ultratool raw                                                   gold cos  0.556 | gold top-1 among these 60 docs  42% | mean doc-doc cos 0.288
+  control: ultratool + gorilla keys                                        gold cos  0.464 | gold top-1 among these 60 docs  40% | mean doc-doc cos 0.471
+  control: ultratool + example_code                                        gold cos  0.496 | gold top-1 among these 60 docs  37% | mean doc-doc cos 0.451
+== trained-default-bge-small; keys of a gorilla doc: ['api_arguments', 'api_call', 'description', 'domain', 'example_code', 'framework', 'functionality', 'name', 'performance', 'python_environment_requirements']
+  raw                                                                      gold cos  0.247 | gold top-1 among these 60 docs  28% | mean doc-doc cos 0.455
+  drop example_code                                                        gold cos  0.325 | gold top-1 among these 60 docs  42% | mean doc-doc cos 0.425
+  drop example_code, performance, python_environment_requirements          gold cos  0.369 | gold top-1 among these 60 docs  38% | mean doc-doc cos 0.384
+  drop api_call, api_arguments                                             gold cos  0.345 | gold top-1 among these 60 docs  33% | mean doc-doc cos 0.426
+  drop domain, framework                                                   gold cos -0.024 | gold top-1 among these 60 docs  15% | mean doc-doc cos 0.738
+  keep functionality, description                                          gold cos  0.458 | gold top-1 among these 60 docs  38% | mean doc-doc cos 0.412
+  keep description only                                                    gold cos  0.440 | gold top-1 among these 60 docs  37% | mean doc-doc cos 0.423
+  rename api_call->name, functionality->description, drop the rest         gold cos  0.463 | gold top-1 among these 60 docs  40% | mean doc-doc cos 0.404
+  values joined as plain text                                              gold cos  0.393 | gold top-1 among these 60 docs  38% | mean doc-doc cos 0.479
+  control: ultratool raw                                                   gold cos  0.569 | gold top-1 among these 60 docs  38% | mean doc-doc cos 0.204
+  control: ultratool + gorilla keys                                        gold cos  0.349 | gold top-1 among these 60 docs  35% | mean doc-doc cos 0.438
+  control: ultratool + example_code                                        gold cos  0.529 | gold top-1 among these 60 docs  38% | mean doc-doc cos 0.275
+== untrained-bge-base; keys of a gorilla doc: ['api_arguments', 'api_call', 'description', 'domain', 'example_code', 'framework', 'functionality', 'name', 'performance', 'python_environment_requirements']
+  raw                                                                      gold cos  0.551 | gold top-1 among these 60 docs  38% | mean doc-doc cos 0.728
+  drop example_code                                                        gold cos  0.549 | gold top-1 among these 60 docs  40% | mean doc-doc cos 0.716
+  drop example_code, performance, python_environment_requirements          gold cos  0.551 | gold top-1 among these 60 docs  42% | mean doc-doc cos 0.681
+  drop api_call, api_arguments                                             gold cos  0.553 | gold top-1 among these 60 docs  48% | mean doc-doc cos 0.724
+  drop domain, framework                                                   gold cos  0.541 | gold top-1 among these 60 docs  38% | mean doc-doc cos 0.708
+  keep functionality, description                                          gold cos  0.551 | gold top-1 among these 60 docs  33% | mean doc-doc cos 0.627
+  keep description only                                                    gold cos  0.539 | gold top-1 among these 60 docs  40% | mean doc-doc cos 0.609
+  rename api_call->name, functionality->description, drop the rest         gold cos  0.552 | gold top-1 among these 60 docs  45% | mean doc-doc cos 0.627
+  values joined as plain text                                              gold cos  0.543 | gold top-1 among these 60 docs  40% | mean doc-doc cos 0.673
+  control: ultratool raw                                                   gold cos  0.577 | gold top-1 among these 60 docs  35% | mean doc-doc cos 0.826
+  control: ultratool + gorilla keys                                        gold cos  0.580 | gold top-1 among these 60 docs  35% | mean doc-doc cos 0.841
+  control: ultratool + example_code                                        gold cos  0.571 | gold top-1 among these 60 docs  33% | mean doc-doc cos 0.865
