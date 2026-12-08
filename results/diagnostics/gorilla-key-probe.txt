@@ -1,0 +1,85 @@
+# probe_keys.py run 2026-11-17; 60 gorilla-huggingface queries and their gold tools, 60 ultratool pairs as control; documents re-encoded after renaming keys (values untouched)
+== trained default bge-small, seed 0 (hard negatives)
+  gorilla: raw                                                               gold cos  0.247 | gold top-1 among these 60 docs  28% | doc-doc cos 0.455
+  gorilla: drop api_call, api_arguments (values removed)                     gold cos  0.345 | gold top-1 among these 60 docs  33% | doc-doc cos 0.426
+  gorilla: rename api_call->call, api_arguments->arguments (values kept)     gold cos  0.330 | gold top-1 among these 60 docs  33% | doc-doc cos 0.439
+  gorilla: rename api_call->call only                                        gold cos  0.292 | gold top-1 among these 60 docs  32% | doc-doc cos 0.443
+  gorilla: rename api_arguments->arguments only                              gold cos  0.276 | gold top-1 among these 60 docs  32% | doc-doc cos 0.440
+  gorilla: keep both api_ keys, values emptied                               gold cos  0.299 | gold top-1 among these 60 docs  32% | doc-doc cos 0.428
+  control ultratool: raw                                                     gold cos  0.569 | gold top-1 among these 60 docs  38% | doc-doc cos 0.204
+  control ultratool: rename name->api_name, description->api_description     gold cos  0.509 | gold top-1 among these 60 docs  32% | doc-doc cos 0.203
+  control ultratool: rename name->tool_name, description->tool_description   gold cos  0.553 | gold top-1 among these 60 docs  38% | doc-doc cos 0.229
+  control ultratool: add api_call key holding the tool's own name            gold cos  0.558 | gold top-1 among these 60 docs  38% | doc-doc cos 0.202
+  control ultratool: add call key holding the tool's own name                gold cos  0.572 | gold top-1 among these 60 docs  40% | doc-doc cos 0.209
+== trained default bge-small, seed 1 (hard negatives)
+  gorilla: raw                                                               gold cos  0.309 | gold top-1 among these 60 docs  38% | doc-doc cos 0.434
+  gorilla: drop api_call, api_arguments (values removed)                     gold cos  0.389 | gold top-1 among these 60 docs  40% | doc-doc cos 0.424
+  gorilla: rename api_call->call, api_arguments->arguments (values kept)     gold cos  0.386 | gold top-1 among these 60 docs  45% | doc-doc cos 0.427
+  gorilla: rename api_call->call only                                        gold cos  0.351 | gold top-1 among these 60 docs  43% | doc-doc cos 0.427
+  gorilla: rename api_arguments->arguments only                              gold cos  0.342 | gold top-1 among these 60 docs  37% | doc-doc cos 0.421
+  gorilla: keep both api_ keys, values emptied                               gold cos  0.360 | gold top-1 among these 60 docs  43% | doc-doc cos 0.414
+  control ultratool: raw                                                     gold cos  0.592 | gold top-1 among these 60 docs  42% | doc-doc cos 0.198
+  control ultratool: rename name->api_name, description->api_description     gold cos  0.555 | gold top-1 among these 60 docs  40% | doc-doc cos 0.177
+  control ultratool: rename name->tool_name, description->tool_description   gold cos  0.579 | gold top-1 among these 60 docs  40% | doc-doc cos 0.206
+  control ultratool: add api_call key holding the tool's own name            gold cos  0.584 | gold top-1 among these 60 docs  43% | doc-doc cos 0.188
+  control ultratool: add call key holding the tool's own name                gold cos  0.593 | gold top-1 among these 60 docs  40% | doc-doc cos 0.200
+== trained default bge-small, seed 2 (hard negatives)
+  gorilla: raw                                                               gold cos  0.293 | gold top-1 among these 60 docs  32% | doc-doc cos 0.445
+  gorilla: drop api_call, api_arguments (values removed)                     gold cos  0.367 | gold top-1 among these 60 docs  40% | doc-doc cos 0.431
+  gorilla: rename api_call->call, api_arguments->arguments (values kept)     gold cos  0.360 | gold top-1 among these 60 docs  47% | doc-doc cos 0.439
+  gorilla: rename api_call->call only                                        gold cos  0.329 | gold top-1 among these 60 docs  35% | doc-doc cos 0.440
+  gorilla: rename api_arguments->arguments only                              gold cos  0.326 | gold top-1 among these 60 docs  37% | doc-doc cos 0.434
+  gorilla: keep both api_ keys, values emptied                               gold cos  0.349 | gold top-1 among these 60 docs  42% | doc-doc cos 0.424
+  control ultratool: raw                                                     gold cos  0.577 | gold top-1 among these 60 docs  38% | doc-doc cos 0.190
+  control ultratool: rename name->api_name, description->api_description     gold cos  0.512 | gold top-1 among these 60 docs  33% | doc-doc cos 0.190
+  control ultratool: rename name->tool_name, description->tool_description   gold cos  0.559 | gold top-1 among these 60 docs  40% | doc-doc cos 0.209
+  control ultratool: add api_call key holding the tool's own name            gold cos  0.562 | gold top-1 among these 60 docs  38% | doc-doc cos 0.184
+  control ultratool: add call key holding the tool's own name                gold cos  0.577 | gold top-1 among these 60 docs  37% | doc-doc cos 0.192
+== trained bge-base (hard negatives)
+  gorilla: raw                                                               gold cos -0.017 | gold top-1 among these 60 docs   7% | doc-doc cos 0.819
+  gorilla: drop api_call, api_arguments (values removed)                     gold cos  0.403 | gold top-1 among these 60 docs  50% | doc-doc cos 0.550
+  gorilla: rename api_call->call, api_arguments->arguments (values kept)     gold cos  0.398 | gold top-1 among these 60 docs  48% | doc-doc cos 0.536
+  gorilla: rename api_call->call only                                        gold cos  0.147 | gold top-1 among these 60 docs  20% | doc-doc cos 0.625
+  gorilla: rename api_arguments->arguments only                              gold cos  0.106 | gold top-1 among these 60 docs  15% | doc-doc cos 0.682
+  gorilla: keep both api_ keys, values emptied                               gold cos  0.072 | gold top-1 among these 60 docs  13% | doc-doc cos 0.727
+  control ultratool: raw                                                     gold cos  0.556 | gold top-1 among these 60 docs  42% | doc-doc cos 0.288
+  control ultratool: rename name->api_name, description->api_description     gold cos  0.432 | gold top-1 among these 60 docs  33% | doc-doc cos 0.339
+  control ultratool: rename name->tool_name, description->tool_description   gold cos  0.548 | gold top-1 among these 60 docs  43% | doc-doc cos 0.305
+  control ultratool: add api_call key holding the tool's own name            gold cos  0.532 | gold top-1 among these 60 docs  42% | doc-doc cos 0.288
+  control ultratool: add call key holding the tool's own name                gold cos  0.555 | gold top-1 among these 60 docs  43% | doc-doc cos 0.295
+== trained MiniLM (hard negatives)
+  gorilla: raw                                                               gold cos  0.292 | gold top-1 among these 60 docs  47% | doc-doc cos 0.394
+  gorilla: drop api_call, api_arguments (values removed)                     gold cos  0.311 | gold top-1 among these 60 docs  50% | doc-doc cos 0.376
+  gorilla: rename api_call->call, api_arguments->arguments (values kept)     gold cos  0.293 | gold top-1 among these 60 docs  47% | doc-doc cos 0.388
+  gorilla: rename api_call->call only                                        gold cos  0.292 | gold top-1 among these 60 docs  45% | doc-doc cos 0.386
+  gorilla: rename api_arguments->arguments only                              gold cos  0.293 | gold top-1 among these 60 docs  45% | doc-doc cos 0.391
+  gorilla: keep both api_ keys, values emptied                               gold cos  0.311 | gold top-1 among these 60 docs  55% | doc-doc cos 0.375
+  control ultratool: raw                                                     gold cos  0.491 | gold top-1 among these 60 docs  38% | doc-doc cos 0.195
+  control ultratool: rename name->api_name, description->api_description     gold cos  0.417 | gold top-1 among these 60 docs  30% | doc-doc cos 0.271
+  control ultratool: rename name->tool_name, description->tool_description   gold cos  0.470 | gold top-1 among these 60 docs  33% | doc-doc cos 0.254
+  control ultratool: add api_call key holding the tool's own name            gold cos  0.477 | gold top-1 among these 60 docs  37% | doc-doc cos 0.204
+  control ultratool: add call key holding the tool's own name                gold cos  0.492 | gold top-1 among these 60 docs  37% | doc-doc cos 0.200
+== trained bge-small WITHOUT hard negatives
+  gorilla: raw                                                               gold cos  0.480 | gold top-1 among these 60 docs  52% | doc-doc cos 0.442
+  gorilla: drop api_call, api_arguments (values removed)                     gold cos  0.480 | gold top-1 among these 60 docs  45% | doc-doc cos 0.454
+  gorilla: rename api_call->call, api_arguments->arguments (values kept)     gold cos  0.478 | gold top-1 among these 60 docs  52% | doc-doc cos 0.459
+  gorilla: rename api_call->call only                                        gold cos  0.479 | gold top-1 among these 60 docs  53% | doc-doc cos 0.450
+  gorilla: rename api_arguments->arguments only                              gold cos  0.482 | gold top-1 among these 60 docs  52% | doc-doc cos 0.449
+  gorilla: keep both api_ keys, values emptied                               gold cos  0.486 | gold top-1 among these 60 docs  50% | doc-doc cos 0.451
+  control ultratool: raw                                                     gold cos  0.596 | gold top-1 among these 60 docs  42% | doc-doc cos 0.226
+  control ultratool: rename name->api_name, description->api_description     gold cos  0.600 | gold top-1 among these 60 docs  40% | doc-doc cos 0.205
+  control ultratool: rename name->tool_name, description->tool_description   gold cos  0.591 | gold top-1 among these 60 docs  40% | doc-doc cos 0.240
+  control ultratool: add api_call key holding the tool's own name            gold cos  0.598 | gold top-1 among these 60 docs  40% | doc-doc cos 0.213
+  control ultratool: add call key holding the tool's own name                gold cos  0.596 | gold top-1 among these 60 docs  40% | doc-doc cos 0.228
+== untrained bge-small
+  gorilla: raw                                                               gold cos  0.640 | gold top-1 among these 60 docs  42% | doc-doc cos 0.751
+  gorilla: drop api_call, api_arguments (values removed)                     gold cos  0.644 | gold top-1 among these 60 docs  40% | doc-doc cos 0.754
+  gorilla: rename api_call->call, api_arguments->arguments (values kept)     gold cos  0.639 | gold top-1 among these 60 docs  40% | doc-doc cos 0.754
+  gorilla: rename api_call->call only                                        gold cos  0.640 | gold top-1 among these 60 docs  40% | doc-doc cos 0.751
+  gorilla: rename api_arguments->arguments only                              gold cos  0.640 | gold top-1 among these 60 docs  40% | doc-doc cos 0.753
+  gorilla: keep both api_ keys, values emptied                               gold cos  0.646 | gold top-1 among these 60 docs  43% | doc-doc cos 0.759
+  control ultratool: raw                                                     gold cos  0.625 | gold top-1 among these 60 docs  32% | doc-doc cos 0.827
+  control ultratool: rename name->api_name, description->api_description     gold cos  0.621 | gold top-1 among these 60 docs  33% | doc-doc cos 0.831
+  control ultratool: rename name->tool_name, description->tool_description   gold cos  0.620 | gold top-1 among these 60 docs  32% | doc-doc cos 0.835
+  control ultratool: add api_call key holding the tool's own name            gold cos  0.624 | gold top-1 among these 60 docs  35% | doc-doc cos 0.827
+  control ultratool: add call key holding the tool's own name                gold cos  0.625 | gold top-1 among these 60 docs  33% | doc-doc cos 0.828

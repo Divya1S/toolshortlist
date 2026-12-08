@@ -1,0 +1,19 @@
+# negpool_census.py run 2026-11-17
+training pool after exclusion: 41734 documents; 23634 ever positive; 18100 negative-only
+
+corpus tools by id prefix | tools | identical to a training positive | identical to a negative-only training doc
+  toolACE                       16072   9727   6069
+  apigen                         3605   3176    429
+  toolbench                     13862  10731      0
+  (sources with neither: 32)
+
+task | split | queries | queries with >=1 gold tool negative-only in training pool | all gold | distinct gold tools | of which in pool
+  toolace                  seen    1000   690 ( 69.0%)   567  1360   818
+  apigen                   seen    1000     3 (  0.3%)     1   862     3
+
+unseen-source queries with a gold tool that is a negative-only training document: 0 of 4410
+seen-source queries with one: 693 of 3551
+
+training pool documents with a top-level api_* key: 11602 negative-only, 0 ever positive
+evaluation sources with a top-level api_* key: gorilla_huggingface 907/907, gorilla_pytorch 43/43, gorilla_tensor 55/55
+evaluation tools with one: 1005, all from gorilla sources: True

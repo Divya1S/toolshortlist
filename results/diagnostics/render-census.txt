@@ -1,0 +1,15 @@
+# render_census.py run 2026-11-17, with the tooltext fix (api_name / api_description added to the key lists)
+training pool: 41737 distinct documents, 23639 ever a positive
+  ok                           ever-positive  23639   never-positive  18098
+  no description (name only)   ever-positive      0   never-positive      0
+  no name (desc only)          ever-positive      0   never-positive      0
+  raw-json fallback            ever-positive      0   never-positive      0
+  most common non-ok formats (status | first keys | ever-positive? | count):
+before the fix: raw-json fallback for 11602 training documents, of which ever a positive: 0
+
+ToolRet corpus (44453 tools): ok=43458, no description (name only)=993, no name (desc only)=2
+tasks whose gold tools do not all render as 'name: description':
+  mnms                       gold    85 | no description (name only) 85
+  toolbench                  gold  2629 | no description (name only) 193
+
+LiveMCPBench (527 tools): ok=508, no description (name only)=19

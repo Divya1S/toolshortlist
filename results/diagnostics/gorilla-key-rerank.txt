@@ -1,0 +1,8 @@
+# key_rerank.py: 1005 Gorilla documents re-encoded with {'api_call': 'call', 'api_arguments': 'arguments'}; 4410 unseen-source queries re-ranked over 44453 tools
+train-default-s0               gorilla-huggingface  2.50 ->  5.66 | gorilla-pytorch  0.00 ->  0.90 | gorilla-tensor  0.00 ->  0.61 | all unseen 24.47 -> 24.85
+train-default-s1               gorilla-huggingface  4.42 ->  8.45 | gorilla-pytorch  2.33 ->  4.53 | gorilla-tensor  0.00 ->  1.15 | all unseen 25.32 -> 25.81
+train-default-s2               gorilla-huggingface  3.71 ->  7.07 | gorilla-pytorch  0.78 ->  3.77 | gorilla-tensor  0.00 ->  1.69 | all unseen 25.23 -> 25.65
+train-base-minilm-s0           gorilla-huggingface  4.29 ->  3.61 | gorilla-pytorch  4.65 ->  3.49 | gorilla-tensor  1.23 ->  1.28 | all unseen 24.53 -> 24.44
+train-no-hard-negatives-s0     gorilla-huggingface 15.51 -> 15.63 | gorilla-pytorch  7.46 ->  6.79 | gorilla-tensor  6.44 ->  6.48 | all unseen 28.38 -> 28.41
+bge-small-en-v1.5              gorilla-huggingface 10.66 -> 10.35 | gorilla-pytorch  3.03 ->  3.03 | gorilla-tensor  0.65 ->  0.65 | all unseen 19.06 -> 19.03
+train-base-bge-base-s0         gorilla-huggingface  0.00 ->  8.48 | gorilla-pytorch  0.00 ->  7.80 | gorilla-tensor  0.00 ->  0.91 | all unseen 23.63 -> 24.63
