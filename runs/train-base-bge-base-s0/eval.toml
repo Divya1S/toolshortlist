@@ -1,0 +1,18 @@
+name = "train-base-bge-base-s0"
+description = "Trained in Stage 2: Ablation: bge-base-en-v1.5 (109M) as the base model."
+
+[train]
+config = "base-bge-base"
+seed = 0
+base = "BAAI/bge-base-en-v1.5"
+text_mode = "full"
+hard_negatives = true
+
+[retriever]
+type = "dense"
+model = "/kaggle/working/outputs/runs/train-base-bge-base-s0/model"
+pooling = "cls"
+max_length = 512
+query_template = "Represent this sentence for searching relevant passages: {query}"
+query_template_inst = "Represent this sentence for searching relevant passages: {instruction} {query}"
+text_mode = "full"
