@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 790" width="1420" height="790" role="img" aria-label="ToolShortlist Stage 1: evaluation data from the Hugging Face Hub flows through loaders and an overlap audit into one evaluate entry point, which runs thirteen baseline retriever configs and writes one results JSON per run; report.py renders the tables from those files." font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+  <rect width="1420" height="790" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="40" y="44" font-size="20" font-weight="700">ToolShortlist, Stage 1: evaluation harness and baselines</text>
+  <text x="40" y="66" font-size="12.5" fill="#636c76">Everything that runs under <tspan font-family="Menlo, Consolas, monospace">sh scripts/stage1.sh</tspan>: loaders, the overlap audit, baseline retrievers, one evaluate entry point, and tables rendered from the result files.</text>
+
+  <!-- Column headers -->
+  <g font-size="11" fill="#636c76">
+    <text x="40" y="104" letter-spacing="1.2" font-weight="700">DATA</text>
+    <text x="40" y="119" font-family="Menlo, Consolas, monospace">Hugging Face Hub, pinned revisions</text>
+    <text x="330" y="104" letter-spacing="1.2" font-weight="700">LOAD AND AUDIT</text>
+    <text x="330" y="119" font-family="Menlo, Consolas, monospace">data.py · audit.py</text>
+    <text x="610" y="104" letter-spacing="1.2" font-weight="700">EVALUATE</text>
+    <text x="610" y="119" font-family="Menlo, Consolas, monospace">evaluate.py · metrics.py</text>
+    <text x="900" y="104" letter-spacing="1.2" font-weight="700">RESULTS</text>
+    <text x="900" y="119" font-family="Menlo, Consolas, monospace">results/*.json</text>
+    <text x="1170" y="104" letter-spacing="1.2" font-weight="700">REPORT</text>
+    <text x="1170" y="119" font-family="Menlo, Consolas, monospace">report.py</text>
+  </g>
+
+  <!-- DATA column -->
+  <rect x="40" y="132" width="240" height="84" rx="4" fill="#f4f6f8" stroke="#9aa4ae"/>
+  <text x="50" y="154" font-size="13" font-weight="700">ToolRet evaluation set</text>
+  <text x="50" y="172"><tspan x="50" dy="0">Queries: 7,961 in 35 tasks</tspan><tspan x="50" dy="16">Tools: 44,453 documents</tspan><tspan x="50" dy="16" fill="#636c76">mangopy/ToolRet-Queries, -Tools</tspan></text>
+
+  <rect x="40" y="236" width="240" height="84" rx="4" fill="#f4f6f8" stroke="#9aa4ae"/>
+  <text x="50" y="258" font-size="13" font-weight="700">LiveMCPBench</text>
+  <text x="50" y="276"><tspan x="50" dy="0">95 tasks, 527 tools, 70 servers</tspan><tspan x="50" dy="16">94 usable queries; gold = the</tspan><tspan x="50" dy="16">annotator's tool names (DATA.md)</tspan></text>
+
+  <rect x="40" y="340" width="240" height="68" rx="4" fill="#ffffff" stroke="#9aa4ae" stroke-dasharray="5 4"/>
+  <text x="50" y="362" font-size="13" font-weight="700" fill="#636c76">Hand-written set (pending)</text>
+  <text x="50" y="380" fill="#636c76"><tspan x="50" dy="0">owner-written, testsets/handwritten/</tspan><tspan x="50" dy="16">picked up automatically once present</tspan></text>
+
+  <rect x="40" y="456" width="240" height="68" rx="4" fill="#f4f6f8" stroke="#9aa4ae"/>
+  <text x="50" y="478" font-size="13" font-weight="700">ToolRet-Training-20w</text>
+  <text x="50" y="496"><tspan x="50" dy="0">208,826 training rows</tspan><tspan x="50" dy="16">read in Stage 1 only by the audit</tspan></text>
+
+  <!-- LOAD AND AUDIT column -->
+  <rect x="330" y="132" width="230" height="100" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <text x="340" y="154" font-size="13" font-weight="700">Load (data.py)</text>
+  <text x="340" y="172"><tspan x="340" dy="0">one Benchmark per set: tool texts,</tspan><tspan x="340" dy="16">queries, gold tool ids, task splits</tspan><tspan x="340" dy="16">MCP tools rendered as JSON with</tspan><tspan x="340" dy="16">server, name, description, params</tspan></text>
+
+  <rect x="330" y="436" width="230" height="196" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <text x="340" y="458" font-size="13" font-weight="700">Overlap audit (audit.py)</text>
+  <text x="340" y="476"><tspan x="340" dy="0">training rows vs evaluation queries</tspan><tspan x="340" dy="16">and gold tools: verbatim queries,</tspan><tspan x="340" dy="16">identical documents, same name and</tspan><tspan x="340" dy="16">description; thresholds in audit.py</tspan><tspan x="340" dy="32">data_audit.json: 7 seen-source</tspan><tspan x="340" dy="16">tasks (3,551 queries), 28 unseen-</tspan><tspan x="340" dy="16">source tasks (4,410 queries)</tspan><tspan x="340" dy="16">train_exclude_ids.json: 1,034 rows</tspan><tspan x="340" dy="16">to drop before Stage 2 training</tspan></text>
+
+  <!-- EVALUATE column (the single entry point) -->
+  <rect x="610" y="132" width="240" height="290" rx="4" fill="#eaf6f6" stroke="#0e6e74" stroke-width="2"/>
+  <text x="620" y="154" font-size="13" font-weight="700" fill="#0b4f54">Evaluate (evaluate.py)</text>
+  <text x="620" y="172"><tspan x="620" dy="0">one entry point, one config per run</tspan><tspan x="620" dy="16">1  build the retriever in the config</tspan><tspan x="620" dy="16">2  index all tools (ToolRet: 44,453)</tspan><tspan x="620" dy="16">3  search every query, keep top 100</tspan><tspan x="620" dy="16">4  score with metrics.py: R@1, R@5,</tspan><tspan x="620" dy="16">    R@10, nDCG@10, Completeness@10</tspan><tspan x="620" dy="16">5  aggregate: all queries, per task,</tspan><tspan x="620" dy="16">    seen / unseen groups (from the</tspan><tspan x="620" dy="16">    audit); bootstrap 95% CI on the</tspan><tspan x="620" dy="16">    two MCP sets</tspan><tspan x="620" dy="32">two query settings</tspan><tspan x="620" dy="16">query alone (primary)</tspan><tspan x="620" dy="16">query + instruction (secondary; the</tspan><tspan x="620" dy="16">instruction was written with the gold</tspan><tspan x="620" dy="16">tools in view, so it leaks)</tspan></text>
+
+  <!-- RESULTS column -->
+  <rect x="900" y="132" width="220" height="114" rx="4" fill="#f4f6f8" stroke="#9aa4ae"/>
+  <text x="910" y="154" font-size="13" font-weight="700" font-family="Menlo, Consolas, monospace">results/&lt;config&gt;.json</text>
+  <text x="910" y="172"><tspan x="910" dy="0">13 files, one per run: name, date,</tspan><tspan x="910" dy="16">config, environment, dataset</tspan><tspan x="910" dy="16">revisions, every metric. The</tspan><tspan x="910" dy="16">source of every reported number</tspan></text>
+
+  <rect x="900" y="266" width="220" height="162" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <text x="910" y="288" font-size="13" font-weight="700">Reproduction check</text>
+  <text x="910" y="306"><tspan x="910" dy="0">paper protocol and aggregation:</tspan><tspan x="910" dy="16">BM25s 22.24 vs published 22.32</tspan><tspan x="910" dy="16">all-MiniLM-L6-v2 16.13 vs 16.30</tspan><tspan x="910" dy="16">(nDCG@10, query alone; both within</tspan><tspan x="910" dy="16">the 0.5 tolerance)</tspan><tspan x="910" dy="16">bge-base (+0.69) and the authors'</tspan><tspan x="910" dy="16">trained checkpoint did not match;</tspan><tspan x="910" dy="16">reported as unresolved</tspan></text>
+
+  <!-- REPORT column -->
+  <rect x="1170" y="132" width="210" height="98" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <text x="1180" y="154" font-size="13" font-weight="700">report.py</text>
+  <text x="1180" y="172"><tspan x="1180" dy="0">reads results/*.json and</tspan><tspan x="1180" dy="16">data_audit.json; renders the</tspan><tspan x="1180" dy="16">tables, no number typed by hand</tspan></text>
+
+  <rect x="1170" y="250" width="210" height="130" rx="4" fill="#f4f6f8" stroke="#9aa4ae"/>
+  <text x="1180" y="272" font-size="13" font-weight="700">Rendered tables</text>
+  <text x="1180" y="290"><tspan x="1180" dy="0">baselines.md, 6 tables: baselines,</tspan><tspan x="1180" dy="16">per-task means, with instruction,</tspan><tspan x="1180" dy="16">reproduction vs the paper, the</tspan><tspan x="1180" dy="16">authors' checkpoint gains, Stage 2</tspan><tspan x="1180" dy="16">ablations</tspan><tspan x="1180" dy="16">data_audit.md: overlap per task</tspan></text>
+
+  <!-- RETRIEVERS row -->
+  <rect x="610" y="476" width="240" height="66" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <text x="620" y="498" font-size="13" font-weight="700">BM25 (bm25s)</text>
+  <text x="620" y="516"><tspan x="620" dy="0">English stop words, no stemming,</tspan><tspan x="620" dy="16">as in the ToolRet paper</tspan></text>
+
+  <rect x="870" y="476" width="250" height="146" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <text x="880" y="498" font-size="13" font-weight="700">Dense bi-encoder</text>
+  <text x="880" y="516"><tspan x="880" dy="0">all-MiniLM-L6-v2, 22M, mean pooling</tspan><tspan x="880" dy="16">bge-small-en-v1.5, 33M, CLS pooling</tspan><tspan x="880" dy="16">bge-base-en-v1.5, 109M, CLS pooling</tspan><tspan x="880" dy="16">ToolRet authors' trained bge-base,</tspan><tspan x="880" dy="16">109M (reference only, no licence)</tspan><tspan x="880" dy="16">cosine on L2-normalised vectors;</tspan><tspan x="880" dy="16">fp16 on GPU; embeddings cached</tspan></text>
+
+  <rect x="1140" y="476" width="240" height="66" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <text x="1150" y="498" font-size="13" font-weight="700">Hybrid (reciprocal rank fusion)</text>
+  <text x="1150" y="516"><tspan x="1150" dy="0">k = 60 over the top 100 of BM25</tspan><tspan x="1150" dy="16">and one dense model</tspan></text>
+
+  <!-- Checks row -->
+  <rect x="610" y="650" width="770" height="102" rx="4" fill="#ffffff" stroke="#9aa4ae"/>
+  <text x="620" y="672" font-size="13" font-weight="700">Checks and the one command</text>
+  <text x="620" y="690"><tspan x="620" dy="0">tests/ (36 tests): metrics against hand-computed cases and pytrec_eval; reciprocal rank fusion by hand;</tspan><tspan x="620" dy="16">loaders, audit rules and report rendering on tiny fixtures</tspan><tspan x="620" dy="16"><tspan font-family="Menlo, Consolas, monospace">sh scripts/stage1.sh</tspan> = pytest, audit, 13 evaluate runs, report. First run about 1 h on an M3 MacBook</tspan><tspan x="620" dy="16">(embedding 44,453 tools per model, cached under cache/); 2.5 min from cache</tspan></text>
+
+  <!-- Arrows -->
+  <g fill="none" stroke="#4b5563" stroke-width="1.4" marker-end="url(#arrow)">
+    <path d="M280,174 H330"/>
+    <path d="M280,278 H300 V200 H330"/>
+    <path d="M280,374 H312 V218 H330" stroke-dasharray="5 4"/>
+    <path d="M280,490 H330"/>
+    <path d="M445,232 V436"/>
+    <path d="M560,182 H610"/>
+    <path d="M560,500 H585 V330 H610"/>
+    <path d="M850,174 H900"/>
+    <path d="M1120,174 H1170"/>
+    <path d="M1275,230 V250"/>
+    <path d="M730,460 V422"/>
+    <path d="M445,632 V662"/>
+  </g>
+  <!-- retriever bus (no heads) -->
+  <g fill="none" stroke="#4b5563" stroke-width="1.4">
+    <path d="M730,476 V460 H1260 V476"/>
+    <path d="M995,476 V460"/>
+  </g>
+
+  <!-- Arrow labels -->
+  <g font-size="11" fill="#636c76">
+    <text x="452" y="326">evaluation</text>
+    <text x="452" y="338">queries and</text>
+    <text x="452" y="350">gold tools</text>
+    <text x="585" y="150" text-anchor="middle">tools,</text>
+    <text x="585" y="162" text-anchor="middle">queries,</text>
+    <text x="585" y="174" text-anchor="middle">gold</text>
+    <text x="585" y="306" text-anchor="middle">task</text>
+    <text x="585" y="318" text-anchor="middle">groups</text>
+    <text x="875" y="166" text-anchor="middle">writes</text>
+    <text x="1145" y="166" text-anchor="middle">reads</text>
+    <text x="742" y="448">one retriever per config; 13 configs in <tspan font-family="Menlo, Consolas, monospace">configs/*.toml</tspan></text>
+    <text x="445" y="680" text-anchor="middle">1,034 rows excluded from Stage 2 training</text>
+    <text x="445" y="695" text-anchor="middle" font-family="Menlo, Consolas, monospace">results/train_exclude_ids.json</text>
+    <text x="40" y="752">Dashed box: not yet present. Teal box: the single entry point every run goes through.</text>
+  </g>
+</svg>
