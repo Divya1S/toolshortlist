@@ -12,8 +12,10 @@ trained on names alone is also evaluated on names alone.
 import json
 
 MODES = ("full", "name_description", "name")
-NAME_KEYS = ("name", "api_call", "name_for_human")
-DESCRIPTION_KEYS = ("description", "functionality", "description_for_human", "func_description")
+# ToolRet's training set holds 11,602 toolbench tools (28%) under `api_name` / `api_description`;
+# they only ever appear as negatives. The evaluation corpus uses `name` / `description` throughout.
+NAME_KEYS = ("name", "api_name", "api_call", "name_for_human")
+DESCRIPTION_KEYS = ("description", "api_description", "functionality", "description_for_human", "func_description")
 
 
 def fields(document: str) -> tuple[str, str]:
